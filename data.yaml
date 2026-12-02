@@ -1,0 +1,15 @@
+
+path: .
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 5
+
+names:
+  0: Brick
+  1: Concrete
+  2: Metal
+  3: Plastic
+  4: Wood

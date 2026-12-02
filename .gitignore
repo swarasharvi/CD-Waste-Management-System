@@ -1,0 +1,15 @@
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+
+runs/
+static/uploads/*
+static/results/*
+static/reports/*
+uploads/
+
+CC&D_Waste_Project_Backup.zip

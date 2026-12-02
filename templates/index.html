@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C&D Waste Management System</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    color: #222;
+}
+
+/* HEADER */
+
+header {
+    background: #26343b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+header p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 94%;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-top: 0;
+}
+
+/* UPLOAD */
+
+.upload-card {
+    text-align: center;
+}
+
+input[type="file"] {
+    margin: 15px;
+    max-width: 100%;
+}
+
+button {
+    background: #328b45;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #246b34;
+}
+
+/* PERFORMANCE */
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.performance-item {
+    background: #f3e7f5;
+    padding: 18px 8px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.performance-item strong {
+    display: block;
+    font-size: 21px;
+    margin-top: 8px;
+}
+
+/* RESULT IMAGE */
+
+.result-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 550px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 7px;
+}
+
+.download-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #176bc0;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* TOTAL COUNT */
+
+.total-card {
+    background: #e3f2fd;
+    text-align: center;
+}
+
+.total-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1565a8;
+    margin: 12px;
+}
+
+/* MATERIAL CARDS */
+
+.material-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.material-box {
+    background: #f0f7e8;
+    padding: 16px 8px;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.material-box h3 {
+    font-size: 14px;
+}
+
+.material-count {
+    font-size: 29px;
+    font-weight: bold;
+    color: #236b3b;
+}
+
+/* CHART */
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 35px;
+    gap: 10px;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.bar-background {
+    height: 18px;
+    background: #e8edf1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: #49a3d8;
+    border-radius: 20px;
+}
+
+.chart-value {
+    font-weight: bold;
+    text-align: right;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #26343b;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f3f6f8;
+}
+
+.total-row {
+    background: #dff1e2 !important;
+    font-weight: bold;
+}
+
+/* INDIVIDUAL DETECTIONS */
+
+.detection-box {
+    background: #e7f4e9;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #3c9953;
+}
+
+.detection-box p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .performance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .material-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🏗️ C&D Waste Management System</h1>
+
+    <p>
+        AI-Based Construction & Demolition Waste Detection
+    </p>
+
+    <p>
+        YOLOv11 | Computer Vision | Waste Classification
+    </p>
+
+</header>
+
+
+<div class="container">
+
+    <!-- IMAGE UPLOAD -->
+
+    <div class="card upload-card">
+
+        <h2>📷 Upload Waste Image</h2>
+
+        <p>
+            Upload a construction or demolition waste image
+            for automatic material detection.
+        </p>
+
+        <form action="/predict"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                🔍 Detect Waste
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- MODEL PERFORMANCE -->
+
+    <div class="card">
+
+        <h2>📈 Model Performance</h2>
+
+        <div class="performance-grid">
+
+            <div class="performance-item">
+                mAP50
+                <strong>73.6%</strong>
+            </div>
+
+            <div class="performance-item">
+                mAP50-95
+                <strong>67.0%</strong>
+            </div>
+
+            <div class="performance-item">
+                Training Images
+                <strong>69</strong>
+            </div>
+
+            <div class="performance-item">
+                Validation Images
+                <strong>19</strong>
+            </div>
+
+        </div>
+
+        <p>
+            <strong>Classes:</strong>
+            Brick, Concrete, Metal, Plastic and Wood.
+        </p>
+
+        <p>
+            <strong>Model:</strong> YOLOv11
+        </p>
+
+        <p>
+            Model performance values are from the previous training.
+        </p>
+
+    </div>
+
+
+    {% if result_image %}
+
+    <!-- DETECTION IMAGE -->
+
+    <div class="card">
+
+        <h2>🔍 Detection Result</h2>
+
+        <img
+            src="{{ result_image }}"
+            class="result-image"
+            alt="Waste Detection Result"
+        >
+
+        <p style="text-align:center;">
+            Raw tile detections: {{ raw_count }}
+        </p>
+
+        <div style="text-align:center;">
+
+            <a href="/download-report"
+               class="download-button">
+                📄 Download C&D Waste Report
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL OBJECTS -->
+
+    <div class="card total-card">
+
+        <h2>📊 Total Detected Objects</h2>
+
+        <div class="total-number">
+            {{ total_objects }}
+        </div>
+
+        <p>Recognized individual waste objects</p>
+
+    </div>
+
+
+    <!-- MATERIAL SUMMARY -->
+
+    <div class="card">
+
+        <h2>♻️ Waste Detection Summary</h2>
+
+        <h3>Material-wise Object Count</h3>
+
+        <div class="material-grid">
+
+            {% for material, count in summary.items() %}
+
+            <div class="material-box">
+
+                <h3>{{ material }}</h3>
+
+                <div class="material-count">
+                    {{ count }}
+                </div>
+
+                <small>Objects</small>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- BAR CHART -->
+
+        <h3 style="margin-top:30px;">
+            📊 Material Detection Chart
+        </h3>
+
+        {% for material, count in summary.items() %}
+
+        <div class="chart-row">
+
+            <strong>{{ material }}</strong>
+
+            <div class="bar-background">
+
+                <div
+                    class="bar"
+                    style="width:
+                    {% if total_objects > 0 %}
+                    {{ (count / total_objects * 100)|round(2) }}%
+                    {% else %}
+                    0%
+                    {% endif %};">
+                </div>
+
+            </div>
+
+            <div class="chart-value">
+                {{ count }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- MATERIAL TABLE -->
+
+    <div class="card">
+
+        <h2>📋 Material-wise Detection Table</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Waste Material</th>
+                        <th>Number of Objects</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for material, count in summary.items() %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ material }}</td>
+
+                        <td>{{ count }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr class="total-row">
+
+                        <td colspan="2">TOTAL OBJECTS</td>
+
+                        <td>{{ total_objects }}</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- INDIVIDUAL OBJECTS -->
+
+    <div class="card">
+
+        <h2>📋 Detected Materials & Management</h2>
+
+        {% if detections %}
+
+            {% for detection in detections %}
+
+            <div class="detection-box">
+
+                <h3>Object {{ loop.index }}</h3>
+
+                <p>
+                    <strong>Material:</strong>
+                    {{ detection.class }}
+                </p>
+
+                <p>
+                    <strong>Confidence:</strong>
+                    {{ detection.confidence }}%
+                </p>
+
+                <p>
+                    <strong>Recommended Management:</strong>
+                    {{ detection.recommendation }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No recognized waste materials detected.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<footer>
+
+    <p>C&D Waste Management System</p>
+
+    <p>AI-Based Waste Detection using YOLOv11</p>
+
+</footer>
+
+</body>
+</html>
