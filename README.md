@@ -107,4 +107,6 @@ The reported mAP values are validation metrics obtained from the available valid
 ![Full Output](./screenshots/full-output.png)
 ## Project Presentation
 
-[Download C&D Waste Management PPT](PPT/CD_Waste_Management_Presentation%20-%20Copy.pptx)
+## Project Presentation
+
+[Download Project PPT](PPT/CD_Waste_Management_Presentation%20-%20Copy.pptx)
