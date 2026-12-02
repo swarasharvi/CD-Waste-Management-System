@@ -88,3 +88,20 @@ http://127.0.0.1:5000
 ### Note
 
 The reported mAP values are validation metrics obtained from the available validation dataset and should not be interpreted as guaranteed real-world performance.
+
+## Application Screenshots
+
+### Home Page
+![Home Page](./screenshots/home-page.png)
+
+### Detection Result
+![Detection Result](./screenshots/detection-result.png)
+
+### Material-wise Object Count
+![Material Count](./screenshots/material-count.png)
+
+### Waste Management Recommendations
+![Waste Recommendations](./screenshots/waste-recommendations.png)
+
+### Complete Application Output
+![Full Output](./screenshots/full-output.png)
